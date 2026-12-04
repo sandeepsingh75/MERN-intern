@@ -7,15 +7,11 @@ const Users = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  console.log("loading:",loading)
-
-  useEffect(() => {
     const fetchUsers = async () => {
       try {
         const response = await axios.get(
           "https://jsonplaceholder.typicode.com/users"
         );
-
         setUsers(response.data);
       } catch (error) {
         setError("Failed to fetch users");
@@ -24,6 +20,7 @@ const Users = () => {
       }
     };
 
+ useEffect(() => {
     fetchUsers();
   }, []);
 
@@ -42,9 +39,9 @@ const Users = () => {
   }
 
   return (
-    <div className="users-container">
+    <div className="w-full h-20  p-2  my-2 font-semibold">
       {users.map((user) => (
-        <div className="user-card" key={user.id}>
+        <div className="bg-slate-500 p-5 border my-2 rounded-lg" key={user.id}>
           <div>
             <h3>{user.name}</h3>
             <p>{user.email}</p>
